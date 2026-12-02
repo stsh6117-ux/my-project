@@ -73,13 +73,20 @@ function handleNotification_(body) {
 
   const isNew = rememberContact_(phone);
 
-  if (hasAirtable_()) {
-    const existing = findContactByPhone_(phone);
-    if (!existing) createContact_(name, phone);
-  }
-
+  // קודם עונים ללקוח, ורק אחר כך רושמים ב-Airtable,
+  // כדי שתקלה ב-Airtable לא תמנע את הודעת הפתיחה
   if (isNew) {
     sendMessage_(chatId, WELCOME_MESSAGE.replace('{name}', name).replace('  ', ' '));
+    console.log('נשלחה הודעת פתיחה ל-' + phone);
+  }
+
+  if (hasAirtable_()) {
+    try {
+      const existing = findContactByPhone_(phone);
+      if (!existing) createContact_(name, phone);
+    } catch (err) {
+      console.error('שגיאה ב-Airtable: ' + err);
+    }
   }
 }
 
