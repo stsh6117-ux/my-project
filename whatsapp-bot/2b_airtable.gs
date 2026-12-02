@@ -32,10 +32,14 @@ function findContactByPhone_(phone) {
 }
 
 function createContact_(name, phone) {
+  return createContactFrom_(name, phone, SOURCE_WHATSAPP);
+}
+
+function createContactFrom_(name, phone, source) {
   const fields = {};
   fields[FIELD_NAME] = name || phone;
   fields[FIELD_PHONE] = phone;
-  fields[FIELD_SOURCE] = SOURCE_WHATSAPP;
+  fields[FIELD_SOURCE] = source;
   fields[FIELD_STATUS] = STATUS_NEW_LEAD;
   const result = airtable_('POST', '', { records: [{ fields: fields }], typecast: true });
   console.log('נוצר ליד חדש ב-Airtable: ' + phone);
