@@ -37,6 +37,12 @@ function createContact_(name, phone) {
   fields[FIELD_PHONE] = phone;
   fields[FIELD_SOURCE] = SOURCE_WHATSAPP;
   fields[FIELD_STATUS] = STATUS_NEW_LEAD;
-  airtable_('POST', '', { records: [{ fields: fields }], typecast: true });
+  const result = airtable_('POST', '', { records: [{ fields: fields }], typecast: true });
   console.log('נוצר ליד חדש ב-Airtable: ' + phone);
+  return result.records[0];
+}
+
+function updateContact_(recordId, fields) {
+  airtable_('PATCH', '', { records: [{ id: recordId, fields: fields }], typecast: true });
+  console.log('עודכן כרטיס ב-Airtable: ' + recordId);
 }
