@@ -36,3 +36,20 @@ function stopBot() {
   });
   console.log('הבוט נעצר');
 }
+
+/**
+ * בדיקה בלי לבקש מאף אחד לשלוח הודעה:
+ * מדמה הודעה נכנסת מהמספר שב-OWNER_PHONE ומעבירה אותה לבוט.
+ * בודק את כל השרשרת חוץ מקבלת ההודעה עצמה ב-Green API:
+ * זיהוי לקוח חדש, שליחת הודעת פתיחה ורישום ב-Airtable.
+ */
+function testFakeMessage() {
+  const phone = getConfig_().OWNER_PHONE;
+  PropertiesService.getScriptProperties().deleteProperty('seen_' + phone);
+  handleNotification_({
+    typeWebhook: 'incomingMessageReceived',
+    senderData: { chatId: phone + '@c.us', senderName: 'בדיקה' },
+    messageData: { typeMessage: 'textMessage', textMessageData: { textMessage: 'הודעת בדיקה' } },
+  });
+  console.log('הבדיקה הסתיימה - בדקו את הטלפון ואת Airtable');
+}
