@@ -13,6 +13,10 @@ body{direction:rtl;font-family:Heebo,Arial,sans-serif}
 #bar button.sec{background:transparent;color:#BFE0D3;border:1.5px solid #3c6b5e;font-size:16px}
 #prog{flex:1;height:8px;border-radius:4px;background:#2a5a4e;position:relative;cursor:pointer}
 #fill{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:#7FD8B3;width:0}
+#vol{width:110px;accent-color:#7FD8B3;cursor:pointer}
+#anote[hidden]{display:none}
+#anote{font:13px Heebo,Arial;color:#ffcf9e;direction:rtl}
+@media(max-width:700px){#vol{width:70px}#anote{display:none}}
 #time{font:14px Heebo,Arial;color:#BFE0D3;min-width:92px;text-align:center;font-variant-numeric:tabular-nums}
 #big{position:absolute;inset:0 0 64px 0;display:grid;place-items:center;background:rgba(11,43,36,.35);border:0;cursor:pointer;color:#0F3D33}
 #big span{width:120px;height:120px;border-radius:50%;background:#7FD8B3;display:grid;place-items:center;font-size:48px;box-shadow:0 10px 40px rgba(0,0,0,.4);padding-left:8px}
@@ -382,7 +386,7 @@ td{padding:15px 22px;border-bottom:1px solid var(--line)}
 
 </div></div>
 <button id="big" aria-label="הפעלה"><span>▶</span></button>
-<div id="bar"><button id="pp" aria-label="הפעלה">▶</button><div id="prog"><div id="fill"></div></div><span id="time">0:00 / 4:26</span><button class="sec" id="snd" aria-label="שמע">♪</button><button class="sec" id="fs" aria-label="מסך מלא">⛶</button></div>
+<div id="bar"><button id="pp" aria-label="הפעלה">▶</button><div id="prog"><div id="fill"></div></div><span id="time">0:00 / 4:26</span><button class="sec" id="snd" aria-label="שמע">♪</button><input id="vol" type="range" min="0" max="1" step="0.05" value="0.8" aria-label="ווליום"><span id="anote" hidden>המוזיקה לא נטענה (ייתכן שחסומה בסינון)</span><button class="sec" id="fs" aria-label="מסך מלא">⛶</button></div>
 <audio id="mus" src="music.mp3" preload="auto"></audio>
 <script>
 {
@@ -422,7 +426,9 @@ td{padding:15px 22px;border-bottom:1px solid var(--line)}
   let t=0,playing=false,last=0,useAudio=false;
   const fmt=x=>Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0');
   const show=()=>{window.seek(t);fill.style.width=(t/D*100)+'%';tm.textContent=fmt(t)+' / '+fmt(D);};
-  const vol=()=>{const f=t>D-4?Math.max(0,(D-t)/4):1;mus.volume=Math.min(1,t)*f;};
+  const vs=document.getElementById('vol');const vol=()=>{const f=t>D-4?Math.max(0,(D-t)/4):1;mus.volume=Math.max(0,Math.min(1,Math.min(1,t)*f*(+vs.value)));};
+  vs.oninput=()=>{mus.muted=false;snd.style.opacity=1;vol();};
+  mus.addEventListener('error',()=>{document.getElementById('anote').hidden=false;});
   const loop=now=>{if(!playing)return;if(useAudio&&!mus.paused){t=mus.currentTime;}else{t+=(now-last)/1000;}last=now;if(t>=D){t=D;pause();}vol();show();requestAnimationFrame(loop);};
   const play=()=>{if(t>=D)t=0;playing=true;big.style.display='none';pp.textContent='❚❚';last=performance.now();
     try{mus.currentTime=t;}catch(e){}
