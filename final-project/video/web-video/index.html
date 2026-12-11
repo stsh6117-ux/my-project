@@ -1,0 +1,37 @@
+<title>הצגת הפרויקט</title>
+<meta name="claude:search" content="דף צפייה בסרטון הצגת פרויקט גמר באוטומציה עסקית לסטודיו לאופני אינפרא אדום. נגן וידאו גדול על רקע ירוק כהה, עם כותרת ולוגו. כמו עמוד צפייה בסרטון או מצגת שרצה לבד.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;800&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, calm
+   IDEA a screening room: the film is everything
+   PICTURE the video itself, full width
+   COLOUR deep green ground, mint accent, white ink
+   TYPE Heebo 800 + Heebo
+   LAYOUT small header line, then the video filling the width on laptop and phone */
+:root{color-scheme:dark;--bg:#0F3D33;--ink:#F7FBF9;--soft:#BFE0D3;--g:#7FD8B3}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Heebo,Arial,sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding-block:clamp(20px,3vw,40px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:18px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+h1{margin:0;font-size:clamp(24px,3.4vw,38px);font-weight:800;line-height:1.15;letter-spacing:-.01em}
+.sub{margin:4px 0 0;color:var(--soft);font-size:17px}
+.logo{display:flex;align-items:center;gap:10px;direction:ltr}
+.box{width:44px;height:44px;border:2px solid var(--g);display:grid;place-items:center;position:relative}
+.box::after{content:"";position:absolute;inset:4px;border:1px solid var(--g)}
+.box b{font:700 14px Montserrat,Arial}
+.name{font:700 11px/1.5 Montserrat,Arial;letter-spacing:6px;color:var(--g)}
+video{width:100%;aspect-ratio:16/9;background:#000;border-radius:14px;display:block;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.foot{color:var(--soft);font-size:15px;margin:0}
+</style>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>מערכת אוטומציה לסטודיו לאופני אינפרא אדום</h1>
+      <p class="sub">פרויקט גמר · אסתי שוורץ · Simply Flow</p>
+    </div>
+    <div class="logo"><div class="box"><b>ES</b></div><div class="name">SIMPLY<br>FLOW</div></div>
+  </div>
+  <video src="video.mp4" controls playsinline preload="metadata" controlslist="nodownload"></video>
+  <p class="foot">„פחות תפעול, יותר ייעול”</p>
+</div>
