@@ -1,0 +1,63 @@
+<!doctype html><html dir="rtl"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff;font-family:Heebo}
+#d{width:1100px;padding:28px;box-sizing:border-box}
+h2{margin:0 0 18px;color:#0f3d33;font-size:26px;font-weight:800;text-align:center}
+.row{display:flex;align-items:stretch;justify-content:center;gap:0}
+.n{background:#fff;border:2px solid #138a63;border-radius:14px;padding:12px 14px;width:190px;text-align:center;box-shadow:0 3px 0 #d6ece4}
+.n b{display:block;color:#0f3d33;font-size:17px;margin-bottom:4px}
+.n small{color:#4a5a55;font-size:13.5px;line-height:1.35;display:block}
+.n.k{background:#138a63;border-color:#138a63}.n.k b,.n.k small{color:#fff}
+.n.f{border-style:dashed;border-color:#9aa8a3;box-shadow:none}.n.f b{color:#6b7a75}
+.tag{display:inline-block;font-size:11.5px;background:#e6f4ee;color:#138a63;border-radius:8px;padding:1px 8px;margin-top:6px;font-weight:600}
+.n.k .tag{background:#fff;color:#138a63}
+.ar{display:flex;align-items:center;color:#138a63;font-size:30px;padding:0 6px;font-weight:800}
+.down{text-align:center;color:#138a63;font-size:30px;line-height:1;margin:6px 0;font-weight:800}
+.lane{border:1.5px solid #e1ebe7;border-radius:18px;padding:16px 10px;margin-bottom:6px;position:relative}
+.lane .lt{position:absolute;top:-12px;right:22px;background:#fff;padding:0 10px;color:#138a63;font-weight:800;font-size:15px}
+.fut{border-style:dashed}
+.fut .lt{color:#6b7a75}
+</style></head><body><div id="d">
+<h2>זרימת המערכת – מהפנייה ועד התשלום</h2>
+<div class="lane"><span class="lt">1. פנייה בוואטסאפ</span>
+<div class="row">
+<div class="n"><b>לקוח/ה כותבים</b><small>הודעה למספר הוואטסאפ של העסק</small><span class="tag">WhatsApp</span></div>
+<div class="ar">←</div>
+<div class="n"><b>קליטת ההודעה</b><small>נבדק אוטומטית כל דקה</small><span class="tag">Green API</span></div>
+<div class="ar">←</div>
+<div class="n k"><b>תפריט פתיחה</b><small>1 – פנייה אישית לגיטי<br>2 – מידע על האופניים</small><span class="tag">Apps Script</span></div>
+<div class="ar">←</div>
+<div class="n"><b>בחרו 1</b><small>הבוט שותק – גיטי ממשיכה אישית</small></div>
+</div></div>
+<div class="down">↓ בחרו 2</div>
+<div class="lane"><span class="lt">2. מענה חכם וליד</span>
+<div class="row">
+<div class="n"><b>פתיחת ליד</b><small>כרטיס חדש: "ליד חדש", מקור וואטסאפ</small><span class="tag">Airtable</span></div>
+<div class="ar">←</div>
+<div class="n k"><b>מענה לשאלות</b><small>רק מתוך דף המידע של העסק</small><span class="tag">Claude AI</span></div>
+<div class="ar">←</div>
+<div class="n"><b>שאלה רפואית/אישית</b><small>מועברת לגיטי בוואטסאפ</small></div>
+<div class="ar">←</div>
+<div class="n"><b>בחירת חבילה</b><small>נרשמת בכרטיס + הודעה לגיטי</small><span class="tag">Airtable</span></div>
+</div></div>
+<div class="down">↓ קישור לקביעת תור</div>
+<div class="lane"><span class="lt">3. תור ותשלום</span>
+<div class="row">
+<div class="n"><b>קביעת תור</b><small>הלקוח בוחר מועד ביומן</small><span class="tag">Calmark</span></div>
+<div class="ar">←</div>
+<div class="n k"><b>עדכון אוטומטי</b><small>קלמרק שולח את הנתונים (Webhook)</small><span class="tag">Apps Script</span></div>
+<div class="ar">←</div>
+<div class="n"><b>סטטוס "קבע תור"</b><small>מועד, שירות ומאמן/ת בכרטיס</small><span class="tag">Airtable</span></div>
+<div class="ar">←</div>
+<div class="n"><b>סטטוס "שילם"</b><small>אחרי תשלום בקופה – סכום ופריטים</small><span class="tag">Airtable</span></div>
+</div></div>
+<div class="down" style="color:#9aa8a3">↓ שלבי המשך</div>
+<div class="lane fut"><span class="lt">4. בהמשך (לא כלול בשלב זה)</span>
+<div class="row">
+<div class="n f"><b>בוט טלפוני</b><small>ימות המשיח – מידע מוקלט וקליטת ליד</small></div><div class="ar" style="color:#fff">·</div>
+<div class="n f"><b>קבלות וחשבוניות</b><small>חיבור לפייפרלס</small></div><div class="ar" style="color:#fff">·</div>
+<div class="n f"><b>תזכורות</b><small>לפני תור ולתשלום שני</small></div><div class="ar" style="color:#fff">·</div>
+<div class="n f"><b>דוחות וגרפים</b><small>סיכום חודשי</small></div>
+</div></div>
+</div></body></html>
